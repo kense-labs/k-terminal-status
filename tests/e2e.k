@@ -11,5 +11,8 @@ fn main() {
 
     let tight = terminal_status::update_status(6, "abcdef", "1234");
     assert(tight.ok && tight.right_len == 4 && tight.left_len == 2 && tight.pad_len == 0);
+    assert(terminal_status::status_diagnostic(0) == "ok");
+    assert(terminal_status::status_diagnostic(1) == "invalid_status_width");
+    assert(terminal_status::status_diagnostic(99) == "unknown_error");
     print("E2E OK");
 }
