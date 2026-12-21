@@ -11,13 +11,13 @@ struct StatusLayout {
     pad_len:   i64  = 0,
 }
 
-fn status_diagnostic(rc: i64) -> const u8[:] {
+inline fn status_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_status_width"; }
     return "unknown_error";
 }
 
-fn update_status(term_w: i64, left: const u8[:], right: const u8[:]) -> StatusLayout {
+inline fn update_status(term_w: i64, left: const u8[:], right: const u8[:]) -> StatusLayout {
     if term_w <= 0 {
         return StatusLayout { ok: false, rc: 1, .. };
     }
